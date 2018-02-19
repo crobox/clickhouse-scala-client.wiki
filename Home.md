@@ -1,10 +1,10 @@
 # Clickhouse Scala Client 
 
-##Disclaimer
+## Disclaimer
 Please note: The code inside this project has not been benchmarked, tested in extreme circumstances and has not been tested by any security specialist. Use at your own discretion. 
 Therefor, even when we are using this software in our products in production, we advise not to use this tool in production yourself, until your security specialist has done an audit of this source code.
 
-##DSL 
+## DSL 
 (The DSL is still a bit rough. Imports, type paths and package names need to be sanitized. Feel free to submit a PR)
 
 ### Introduction
