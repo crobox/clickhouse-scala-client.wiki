@@ -29,10 +29,8 @@ package crobox.reporting.core.schema
 
 import java.util.UUID
 
-import com.crobox.clickhouse.dsl.{NativeColumn, Table}
-import com.crobox.clickhouse.dsl.schemabuilder.ColumnType
-import crobox.reporting.core.schema.Pages.BasicPagesColumns
-import crobox.reporting.core.schema.Shared.MandatoryColumns
+import com.crobox.clickhouse.dsl._
+import com.crobox.clickhouse.dsl.schemabuilder._
 
 object Actions {
   object ActionsTable extends Table  {
