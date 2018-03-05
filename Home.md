@@ -1,4 +1,4 @@
-# Clickhouse Scala Client 
+# Clickhouse Scala DSL 
 
 ## Disclaimer
 Please note: The code inside this project has not been benchmarked, tested in extreme circumstances and has not been tested by any security specialist. Use at your own discretion. 
