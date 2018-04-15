@@ -1,6 +1,6 @@
 Todo pages:
 
-- Table schemas
+- [Table schemas](Table-Schema-Definition)
   - Schema definitions
   - Using schema builder to set up your database
 - SELECT statements
