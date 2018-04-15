@@ -1,8 +1,8 @@
 Todo pages:
 
 - [Table schemas](Table-Schema-Definition)
-  - Schema definitions
-  - Using schema builder to set up your database
+  - [Schema definitions](Table-Schema-Definition#basic-setup)
+  - [Using schema builder to set up your database](Table-Schema-Definition#generating-create-statements)
 - SELECT statements
   - Simple SELECT
   - DISTINCT 
