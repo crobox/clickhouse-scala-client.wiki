@@ -10,7 +10,9 @@ Todo pages:
   - JOIN 
   - GROUP 
   - Array operators
-  - Aggregation operators (e.g. uniqState, uniqMerge)
+- Aggregation operators (e.g. uniqState, uniqMerge)
+- COMPOSING of multiple queries
+  - Composition operators `<+:`, `+` and `:+>`  
 - Using custom types in the DSL
   - Explaining the query parsing process
   - The QueryValue typeclass
