@@ -99,3 +99,11 @@ For each category a link to a detail page is provided, as well as an indication 
 | Functions for working with Yandex.Metrica dictionaries |         |                | No        | Not planning to add this to the DSL                                                 |
 | Functions for implementing the IN operator             |         |                | Yes       |                                                                                     |
 | arrayJoin function                                     |         |                | Yes       |                                                                                     |
+
+## Aggregation Functions
+
+| Functionality                  | DSL Doc | Clickhouse Doc | Supported | Comments |
+|--------------------------------|---------|----------------|-----------|----------|
+| Aggregate functions            |         | [Doc](https://clickhouse.yandex/docs/en/agg_functions/)| Yes       |          |
+| Aggregate function combinators |         |                | Yes       |          |
+| Parametric aggregate functions |         |                | No        |          |
