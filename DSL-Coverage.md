@@ -57,7 +57,7 @@ For each category a link to a detail page is provided, as well as an indication 
 | Numeric negation operator             |         |                | No        |                                         |
 | Multiplication and division operators |         |                | No        |                                         |
 | Addition and subtraction operators    |         |                | No        |                                         |
-| Comparison operators                  |         |                | Partly    | NOT LIKE and BETWEEN are note supported |
+| Comparison operators                  |         |                | Partly    | NOT LIKE and BETWEEN are not supported |
 | Operators for working with data sets  |         |                | Partly    | The `GLOBAL` variants are not supported |
 | Logical negation operator             |         |                | No        |                                         |
 | Logical AND operator                  |         |                | Yes       |                                         |
