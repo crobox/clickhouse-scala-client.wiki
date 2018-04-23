@@ -18,7 +18,7 @@ The `merge...on` functionality by default assumes you are using only aggregate f
 ```scala
 val today = new DateTime()
 val qry1 = select(order_id,order_customer_id as "customer_id",date).from(ordersTable).where(date => today)
-val qry2 = select(customer_id,customer_name,date).from(customer).where(date => today)
+val qry2 = select(customer_id,sum(order_value),date).from(customer).where(date => today)
 
 val merge = qry1 merge qry2 onUngrouped(cust_id, date)
 ```
@@ -28,9 +28,12 @@ SELECT *, customer_name FROM (
   SELECT order_id, order_customer_id as customer_id, date 
   FROM orders 
   WHERE date >= 154984763000
-  GROUP BY customer_id, date;
+  GROUP BY customer_id, date
 ) ALL LEFT JOIN (
-  SELECT customer_id, customer_name, date FROM customers WHERE date >= 154984763000;
+  SELECT customer_id, customer_name, date 
+  FROM customers 
+  WHERE date >= 154984763000
+  GROUP BY customer_id, date
 ) 
 USING (customer_id, date)
 ```
