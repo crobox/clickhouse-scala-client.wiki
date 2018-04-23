@@ -1,5 +1,8 @@
 # DSL Functionality overview
 
+### DSL v0.5.1
+### Clickhouse v1.1.54380
+
 Below is a list of categories of functionalities offered by the `ClickHouse SQL` language. 
 
 For each category a link to a detail page is provided, as well as an indication of the coverage of the DSL for this functionality.
