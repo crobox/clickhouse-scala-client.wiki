@@ -2,7 +2,10 @@
 
 ### Version
 Scala DSL v0.5.1
+
 Clickhouse v1.1.54380
+
+## Intro
 
 Below is a list of categories of functionalities offered by the `ClickHouse SQL` language. 
 
