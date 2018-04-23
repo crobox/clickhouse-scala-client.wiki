@@ -24,14 +24,15 @@ val qry1 = select(sum(order_value), order_customer_id as "customer_id", date)
   .where(date >= today)
 val qry2 = select(customer_id, customer_city, date)
   .from(customer)
-  .where(date >= today and customer_country.isEq("Amsterdam"))
+  .where(date >= today and customer_country.isEq("Netherlands"))
   .groupBy(customer_city)
 
 val merge = qry1 merge qry2 onUngrouped(cust_id, date)
 ```
 Result would be something like: (note the `customer_name` in the wrapping select)
 ```sql
-SELECT *, customer_name, customer_city FROM (
+SELECT *, customer_city 
+FROM (
   SELECT order_id, order_customer_id as customer_id, sum(order_value), date 
   FROM orders 
   WHERE date >= 154984763000
@@ -39,7 +40,7 @@ SELECT *, customer_name, customer_city FROM (
 ) ALL LEFT JOIN (
   SELECT customer_id, customer_city, date 
   FROM customers 
-  WHERE date >= 154984763000 AND customer_name = "John Doe"
+  WHERE date >= 154984763000 AND customer_country = "Netherlands"
   GROUP BY customer_city, customer_id, date
 ) 
 USING (customer_id, date)
