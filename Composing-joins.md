@@ -27,7 +27,7 @@ val qry2 = select(customer_id, customer_city, date)
   .where(date >= today and customer_country.isEq("Netherlands"))
   .groupBy(customer_city)
 
-val merge = qry1 merge qry2 onUngrouped(cust_id, date)
+val merge = qry1 merge qry2 on(cust_id, date)
 ```
 Result would be something like: (note the `customer_name` in the wrapping select)
 ```sql
