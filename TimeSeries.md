@@ -59,8 +59,7 @@ select(
 )
 ```
 
-In this example, we provide the `MultiDuration` of 2 month subintervals for 2018, in amsterdam timezone (see previous code examples for the definition of this interval). The timeSeries operator will bring back the timestamp to the start of a bi-monthly interval, also taking into account the timezone set for this MultiInterval. 
-**Important! It assumes that the timestamp of the record is UTC timezone **
+In this example, we provide the `MultiDuration` of 2 month subintervals for 2018, in amsterdam timezone (see previous code examples for the definition of this interval). The timeSeries operator will bring back the timestamp to the start of a bi-monthly interval, also taking into account the timezone set for this MultiInterval. **Important! It assumes that the timestamp of the record is UTC timezone**.
 
 ## Deterministic subIntervals
 The subIntervals of a multi interval are both in clickhouse as well as in scala/java deterministic. That means that if you would take a "5 month" interval, the first interval within 2018 might actually start in november of 2017, as 5 months do not align with 12 months a year. 
