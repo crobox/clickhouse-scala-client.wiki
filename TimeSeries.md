@@ -1,5 +1,5 @@
 ## Introduction
-TimeSeries is a part of our Scala DSL that allows one to group records by periods of time such as weeks, months, quarters etc., by only using their **UTC timestamp**. 
+TimeSeries is a part of our Scala DSL that allows one to group records by periods of time such as weeks, months, quarters etc., by only using **UTC timestamp** columns of each record. 
 
 ## Motivation
 Clickhouse is fast enough that we are able to store our raw unprocessed data directly, while we are still able to use it to generate complex reports "on-the-fly". 
