@@ -27,7 +27,7 @@ If we would provide 2nd of January as the start date, some days within the Multi
 Therefore we will see the below behaviour: 
 ```scala
 val janTwo = jan.plusDays(2);
-val janTwoToDec = MultiInterval(janTwo,dec,MultiDuration(2,TimeUnit.Month)).withZone(DateTimeZone.forOffsetHours(2)); 
+val janTwoToDec = MultiInterval(janTwo,dec,MultiDuration(2,TimeUnit.Month)); 
 
 janTwoToDec.getStart();
 //org.joda.time.DateTime = 2018-01-01T00:00:00+02:00
