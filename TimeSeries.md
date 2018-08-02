@@ -16,7 +16,7 @@ val jan = new DateTime("2018-01-01T00:00:00+01:00")
 val dec = new DateTime("2018-12-31T23:59:59+01:00")
 
 //This represents an interval of the entire year of 2018, with subintervals of 2 months, in Amsterdam/Europe timezone.
-val yearBiMonthlyAmsterdam = new MultiInterval(jan,dec,MultiDuration(2,TimeUnit.Month)); 
+val yearBiMonthlyAmsterdam = new MultiInterval(jan, dec, MultiDuration(2,TimeUnit.Month)); 
 ```
 
 If we now do `yearBiMonthlyAmsterdam.subIntervals()` we will receive a `Seq[Interval]` with `joda.time.Interval` in the same timezone (jan/feb, mar/apr, jun/jul etc. etc.) 
