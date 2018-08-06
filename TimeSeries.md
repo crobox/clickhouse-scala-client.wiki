@@ -8,7 +8,7 @@ By having a simple operator to group our data by its timestamp on any interval f
 
 ## Explaining MultiInterval: An extension of `joda.time.Interval` with deterministic sub intervals.
 For offering this functionality, we introduced a new class `MultiInterval`.
-By understanding what it does the clickhouse DSL support becomes more obvious.
+By understanding what it does, the clickhouse DSL feature becomes more obvious.
 
 Take a look at below example: 
 ```scala
