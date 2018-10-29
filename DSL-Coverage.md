@@ -53,7 +53,7 @@ For each category a link to a detail page is provided, as well as an indication 
 
 | Functionality                         | DSL Doc | Clickhouse Doc | Supported | Comments                                |
 |---------------------------------------|---------|----------------|-----------|-----------------------------------------|
-| Access operators                      |         |[Doc](https://clickhouse.yandex/docs/en/operators/)                | No        |                                         |
+| Access operators                      |         |[Doc](https://clickhouse.yandex/docs/en/operators/)                | Partly        |   Used in some array functions as part of their API, you can use the "command style" alternative in the DSL |
 | Numeric negation operator             |         |                | Yes        |                                         |
 | Multiplication and division operators |         |                | Yes        |                                         |
 | Addition and subtraction operators    |         |                | Yes        |                                         |
@@ -66,7 +66,7 @@ For each category a link to a detail page is provided, as well as an indication 
 | Conditional expression                |         |                | Yes       |                                         |
 | Concatenation operator                |         |                | Yes        |                                         |
 | Lambda creation operator              |         |                | Yes        |   Used in partial functions as part of their API                                      |
-| Array creation operator               |         |                | Yes        |  Used in functions accepting collections as part of their API     |
+| Array creation operator               |         |                | Yes        |  Used in functions accepting collections as part of their API, you can use the command style alternative in the DSL  |
 | Tuple creation operator               |         |                | Yes       |   Used in `IN` functions as part of their API            |
 
 ## Column functions
