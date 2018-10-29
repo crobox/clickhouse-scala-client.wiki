@@ -4,10 +4,9 @@
 
 ## Disclaimer
 Please note: The code inside this project has not been benchmarked, tested in extreme circumstances and has not been tested by any security specialist. Use at your own discretion. 
-Therefor, even when we are using this software in our products in production, we advise not to use this tool in production yourself, until your security specialist has done an audit of this source code.
+Therefor, even when we are using this software in our products in production, we advise not to use this tool in production yourself, until your Q/A & security specialist have done an audit of this library.
 
 ## DSL 
-(The DSL is still a bit rough. Imports, type paths and package names need to be sanitized. Feel free to submit a PR)
 
 ### Introduction
 The clickhouse-dsl of this project offers a full-featured DSL that allows to compose most Clickhouse statements. 
@@ -65,7 +64,6 @@ val parsedClickCountQry: String = clickhouseTokenizer.toSql(query.internalQuery)
 ```
 
 ### Roadmap
-- Cleanup of type paths, package names, import scopes
 - More documentation
 - Insert statement support
 
