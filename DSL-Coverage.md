@@ -1,9 +1,9 @@
 # DSL Functionality overview
 
 ### Version
-Scala DSL v0.5.1
+Scala DSL v0.8.0
 
-Clickhouse v1.1.54380
+Clickhouse v18.12.17
 
 ## Intro
 
@@ -31,7 +31,7 @@ For each category a link to a detail page is provided, as well as an indication 
 | - UNION ALL                |         |                                                                  | Yes          |                                                                                               |
 | - INTO OUTFILE             |         |                                                                  | No           |                                                                                               |
 | - FORMAT                   |         |                                                                  | Yes          |                                                                                               |
-| - SELECT … IN …            |         |                                                                  | No           |                                                                                               |
+| - SELECT … IN …            |         |                                                                  | Yes           |                                                                                               |
 | INSERT                     |         |                                                                  | See comments | Experimental, with a hardwired dependency on Spray JSON                                       |
 | CREATE DATABASE            |         |                                                                  | Yes          |                                                                                               |
 | CREATE TABLE               |[Doc](https://github.com/crobox/clickhouse-scala-client/wiki/Table-Schema-Definition#generating-create-statements)|                                                                  | Yes          |Currently doesnt use the DSL tokenizer, but depends on .toString(), will be changed in the future|
@@ -54,49 +54,49 @@ For each category a link to a detail page is provided, as well as an indication 
 | Functionality                         | DSL Doc | Clickhouse Doc | Supported | Comments                                |
 |---------------------------------------|---------|----------------|-----------|-----------------------------------------|
 | Access operators                      |         |[Doc](https://clickhouse.yandex/docs/en/operators/)                | No        |                                         |
-| Numeric negation operator             |         |                | No        |                                         |
-| Multiplication and division operators |         |                | No        |                                         |
-| Addition and subtraction operators    |         |                | No        |                                         |
-| Comparison operators                  |         |                | Partly    | NOT LIKE and BETWEEN are not supported |
-| Operators for working with data sets  |         |                | Partly    | The `GLOBAL` variants are not supported |
-| Logical negation operator             |         |                | No        |                                         |
+| Numeric negation operator             |         |                | Yes        |                                         |
+| Multiplication and division operators |         |                | Yes        |                                         |
+| Addition and subtraction operators    |         |                | Yes        |                                         |
+| Comparison operators                  |         |                | Yes    |  |
+| Operators for working with data sets  |         |                | Yes    |  |
+| Logical negation operator             |         |                | Yes        |                                         |
 | Logical AND operator                  |         |                | Yes       |                                         |
 | Logical OR operator                   |         |                | Yes       |                                         |
-| Conditional operator                  |         |                | No        |                                         |
+| Conditional operator                  |         |                | Yes        |                                         |
 | Conditional expression                |         |                | Yes       |                                         |
-| Concatenation operator                |         |                | No        |                                         |
-| Lambda creation operator              |         |                | No        |                                         |
-| Array creation operator               |         |                | No        |                                         |
-| Tuple creation operator               |         |                | Yes       |                                         |
+| Concatenation operator                |         |                | Yes        |                                         |
+| Lambda creation operator              |         |                | Yes        |   Used in partial functions as part of their API                                      |
+| Array creation operator               |         |                | Yes        |  Used in functions accepting collections as part of their API     |
+| Tuple creation operator               |         |                | Yes       |   Used in `IN` functions as part of their API            |
 
 ## Column functions
 
 | Functionality                                          | DSL Doc | Clickhouse Doc | Supported | Comments                                                                            |
 |--------------------------------------------------------|---------|----------------|-----------|-------------------------------------------------------------------------------------|
-| Arithmetic functions                                   |         | [Doc](https://clickhouse.yandex/docs/en/functions/)            | No        | We currently (only) support the native operators                                    |
+| Arithmetic functions                                   |         | [Doc](https://clickhouse.yandex/docs/en/functions/)            | Yes        |                                     |
 | Comparison functions                                   |         |                | Yes       |                                                                                     |
-| Logical functions                                      |         |                | Partly    | AND & OR supported                                                                  |
+| Logical functions                                      |         |                | Yes    |                                                                   |
 | Type conversion functions                              |         |                | Yes       |                                                                                     |
-| Functions for working with dates and times             |         |                | No        | The DSL offers a `timeseries` function to group results by a custom interval [link] |
-| Functions for working with strings                     |         |                | No        |                                                                                     |
-| Functions for searching strings                        |         |                | No        |                                                                                     |
-| Functions for searching and replacing in strings       |         |                | No        |                                                                                     |
-| Conditional functions                                  |         |                | No        |                                                                                     |
-| Mathematical functions                                 |         |                | No        |                                                                                     |
-| Rounding functions                                     |         |                | No        |                                                                                     |
-| Functions for working with arrays                      |         |                | Partly    | Only the aggregate functions are currently supported                                |
-| Functions for splitting and merging strings and arrays |         |                | No        |                                                                                     |
-| Bit functions                                          |         |                | No        |                                                                                     |
-| Hash functions                                         |         |                | No        |                                                                                     |
-| Functions for generating pseudo-random numbers         |         |                | No        |                                                                                     |
-| Encoding functions                                     |         |                | Partly    | lowerUTF8 is implemented                                                            |
-| Functions for working with URLs                        |         |                | No        |                                                                                     |
-| Functions for working with IP addresses                |         |                | No        |                                                                                     |
-| Functions for working with JSON.                       |         |                | No        |                                                                                     |
-| Higher-order functions                                 |         |                | No        |                                                                                     |
-| Other functions                                        |         |                | No        |                                                                                     |
-| Functions for working with external dictionaries       |         |                | No        | Not planning to add this to the DSL                                                 |
-| Functions for working with Yandex.Metrica dictionaries |         |                | No        | Not planning to add this to the DSL                                                 |
+| Functions for working with dates and times             |         |                | Yes        | The DSL offers a `timeseries` function to group results by a custom interval [link] |
+| Functions for working with strings                     |         |                | Yes        |                                                                                     |
+| Functions for searching strings                        |         |                | Yes        |                                                                                     |
+| Functions for searching and replacing in strings       |         |                | Yes        |                                                                                     |
+| Conditional functions                                  |         |                | Yes        |                                                                                     |
+| Mathematical functions                                 |         |                | Yes        |                                                                                     |
+| Rounding functions                                     |         |                | Yes        |                                                                                     |
+| Functions for working with arrays                      |         |                | Yes    |                                 |
+| Functions for splitting and merging strings and arrays |         |                | Yes        |                                                                                     |
+| Bit functions                                          |         |                | Yes        |                                                                                     |
+| Hash functions                                         |         |                | Yes        |                                                                                     |
+| Functions for generating pseudo-random numbers         |         |                | Yes        |                                                                                     |
+| Encoding functions                                     |         |                | Yes    |                                                           |
+| Functions for working with URLs                        |         |                | Yes        |                                                                                     |
+| Functions for working with IP addresses                |         |                | Yes        |                                                                                     |
+| Functions for working with JSON.                       |         |                | Yes        |                                                                                     |
+| Higher-order functions                                 |         |                | Yes        |                                                                                     |
+| Other functions                                        |         |                | Yes        |                                                                                     |
+| Functions for working with external dictionaries       |         |                | Yes        |                                               |
+| Functions for working with Yandex.Metrica dictionaries |         |                | Yes        |                                             |
 | Functions for implementing the IN operator             |         |                | Yes       |                                                                                     |
 | arrayJoin function                                     |         |                | Yes       |                                                                                     |
 
