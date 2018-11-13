@@ -63,6 +63,9 @@ val parsedClickCountQry: String = clickhouseTokenizer.toSql(query.internalQuery)
 
 ```
 
+The current documentation is quite slim around the dsl. After the quick setup the most meaningful way to understand it would be to read [the tests](https://github.com/crobox/clickhouse-scala-client/tree/master/dsl/src/test/scala/com/crobox/clickhouse/dsl)
+
+
 ### Roadmap
 - More documentation
 - Insert statement support
