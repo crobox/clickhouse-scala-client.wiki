@@ -1,7 +1,5 @@
 # Clickhouse Scala DSL 
 
-**ONLY AVAILABLE FOR SCALA 2.12**
-
 ## Disclaimer
 Please note: The code inside this project has not been benchmarked, tested in extreme circumstances and has not been tested by any security specialist. Use at your own discretion. 
 Therefor, even when we are using this software in our products in production, we advise not to use this tool in production yourself, until your Q/A & security specialist have done an audit of this library.
